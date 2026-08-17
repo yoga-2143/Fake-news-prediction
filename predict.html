@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Fake News Prediction</div>
+        <div class="nav-links">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Centered Card -->
+    <div class="center-card">
+        <h2>News Prediction</h2>
+
+        <!-- News Form -->
+        <form method="POST">
+            <textarea name="news_text" placeholder="Enter news here..." required>{{ news_text | default('') }}</textarea>
+            <button type="submit">Check</button>
+        </form>
+
+        <!-- Result -->
+        {% if result %}
+        <div class="result" style="color: 
+            {% if result and 'Fake' in result %}red
+            {% elif verified %}green
+            {% else %}orange
+            {% endif %};">
+            <h3>{{ result }}</h3>
+            <p>Confidence: {{ confidence | default(0) }}%</p>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar" style="width: {{ confidence | default(0) }}%; background-color: 
+                    {% if result and 'Fake' in result %}red
+                    {% elif verified %}green
+                    {% else %}orange
+                    {% endif %};"></div>
+            </div>
+            {% if source_url %}
+            <p>Source: <a href="{{ source_url }}" target="_blank">{{ source_url }}</a></p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

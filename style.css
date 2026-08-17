@@ -1,0 +1,145 @@
+/* ---------- Variables ---------- */
+:root{
+  --navbar-bg: rgba(105,140,175,0.92);
+  --navbar-text: #ece4e4;
+  --accent: #00bfff;
+  --overlay: rgba(0,0,0,0.45);
+  --card-bg: #ffffff;
+}
+
+/* ---------- Global / Background ---------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: url('https://wallpapers.com/images/featured/earth-0rp0vszrdz909xc9.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* overlay for readability */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 0;
+}
+
+/* ensure main content sits above overlay */
+.navbar, .center-text, .container, .center-card {
+  position: relative;
+  z-index: 1;
+}
+
+/* white-text utility */
+.white-text { color: #ffffff; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navbar-bg);
+  color: var(--navbar-text);
+  padding: 15px 40px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+/* logo */
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff; /* force white */
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* nav links */
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  margin-left: 18px;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* signup button */
+.signup-btn, .logout-btn {
+  background: var(--accent);
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+.signup-btn:hover, .logout-btn:hover { background: #008ccc; }
+
+/* ---------- Center welcome text ---------- */
+.center-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+.center-text h1 {
+  font-size: 40px;
+  margin: 0;
+  color: #ffffff;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+}
+
+/* ---------- Forms & Cards (kept for other pages) ---------- */
+.container {
+  background: var(--card-bg);
+  width: 400px;
+  margin: 80px auto;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.container h2 { color: #002244; margin-bottom: 25px; }
+.container input {
+  width: 90%; padding: 10px; margin: 10px 0;
+  border: 1px solid #ccc; border-radius: 5px; font-size: 16px;
+}
+.container button {
+  background: #002244; color: white; border: none;
+  padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: 600;
+}
+.container button:hover { background: #004a99; }
+
+.center-card {
+  background: var(--card-bg);
+  width: 600px; margin: 50px auto; padding: 30px;
+  border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.center-card textarea { width: 90%; height: 120px; margin: 20px 0; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; resize: none; }
+.center-card button {
+  background: var(--accent); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 16px;
+}
+.center-card button:hover { background: #008ccc; }
+
+/* results & confidence bar */
+.result { margin-top: 25px; font-size: 18px; font-weight: 600; padding: 15px; border-radius: 10px; background: #f5f5f5; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+.confidence-bar-container { width: 100%; background: #ddd; height: 10px; border-radius: 5px; margin-top: 10px; }
+.confidence-bar { height: 10px; border-radius: 5px; }
+
+/* links */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; gap: 10px; text-align: center; padding: 12px 20px; }
+  .center-card, .container { width: 90%; }
+  .center-text h1 { font-size: 32px; padding: 0 8px; }
+}

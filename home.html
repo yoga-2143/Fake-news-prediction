@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fake News Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- overlay for contrast -->
+  <div class="overlay" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="logo">Fake News Prediction</div>
+    <div class="nav-links">
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('signup') }}" class="signup-btn">Signup</a>
+    </div>
+  </nav>
+
+  <!-- Center Welcome Text -->
+  <main class="center-text" role="main">
+    <h1 class="white-text">Welcome to Fake News Prediction</h1>
+  </main>
+</body>
+</html>
